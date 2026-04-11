@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Projetos | Agostinho Langa</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<script>
+tailwind.config = {
+    theme: {
+        extend: {
+            colors: {
+                primary: '#00f5a0',
+                primaryDark: '#00c27f',
+                dark: '#070b14',
+                card: '#111827'
+            },
+            fontFamily: {
+                sans: ['system-ui', '-apple-system', 'sans-serif'],
+            }
+        }
+    }
+}
+</script>
+
+<style>
+    html { scroll-behavior: smooth; }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #070b14; }
+    ::-webkit-scrollbar-thumb { background: #1f2937; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #00f5a0; }
+
+    /* Animations & Effects */
+    .project-card {
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .project-card:hover {
+        transform: translateY(-8px);
+        border-color: rgba(0, 245, 160, 0.3);
+        box-shadow: 0 10px 30px -10px rgba(0, 245, 160, 0.1);
+    }
+
+    .glow {
+        transition: all 0.3s ease;
+    }
+
+    .glow:hover {
+        box-shadow: 0 0 20px rgba(0, 245, 160, 0.5);
+        transform: translateY(-2px);
+    }
+
+    /* Image Gallery Styles */
+    .main-img {
+        height: 320px;
+        object-fit: cover;
+        object-position: top;
+    }
+    
+    .thumb {
+        height: 100px;
+        object-fit: cover;
+        opacity: 0.7;
+        transition: all 0.3s ease;
+    }
+    
+    .thumb:hover {
+        opacity: 1;
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+    }
+
+    /* Lightbox Animation */
+    #lightbox {
+        backdrop-filter: blur(8px);
+        transition: opacity 0.3s ease;
+    }
+    
+    #lightbox.hidden {
+        opacity: 0;
+        pointer-events: none;
+    }
+</style>
+
+<script>
+function openImage(src){
+    const lightbox = document.getElementById("lightbox");
+    const img = document.getElementById("lightbox-img");
+    img.src = src;
+    lightbox.classList.remove("hidden");
+    // Pequeno delay para garantir a animação de opacidade
+    setTimeout(() => { lightbox.style.opacity = "1"; }, 10);
+    document.body.style.overflow = "hidden"; // Impede o scroll de fundo
+}
+function closeImage(){
+    const lightbox = document.getElementById("lightbox");
+    lightbox.style.opacity = "0";
+    setTimeout(() => { 
+        lightbox.classList.add("hidden"); 
+        document.body.style.overflow = "auto"; // Restaura o scroll
+    }, 300);
+}
+
+// Fechar com a tecla ESC
+document.addEventListener('keydown', function(event){
+    if(event.key === "Escape"){
+        closeImage();
+    }
+});
+</script>
+
+</head>
+
+<body class="bg-dark text-gray-300 font-sans antialiased selection:bg-primary selection:text-dark">
+
+<header class="sticky top-0 bg-dark/80 backdrop-blur-md border-b border-gray-800/60 shadow-lg z-40 transition-all duration-300">
+    <div class="max-w-7xl mx-auto flex justify-between items-center px-6 py-5">
+        <div class="flex items-center gap-3">
+            <i data-lucide="folder-git-2" class="text-primary w-6 h-6"></i>
+            <h1 class="text-white font-bold text-xl tracking-tight">Meus <span class="text-primary">Projetos</span></h1>
+        </div>
+        <a href="index.html" class="flex items-center gap-2 text-gray-400 hover:text-primary transition-colors font-medium">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            Voltar ao Início
+        </a>
+    </div>
+</header>
+
+<section class="max-w-6xl mx-auto px-6 py-16 space-y-24">
+
+    <div class="text-center mb-16 relative">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-primary/10 rounded-full blur-[80px] -z-10 pointer-events-none"></div>
+        <h2 class="text-4xl md:text-5xl font-extrabold text-white mb-4 tracking-tight">Portfólio em Destaque</h2>
+        <p class="text-gray-400 max-w-2xl mx-auto text-lg">Uma seleção dos meus melhores trabalhos, desenvolvidos com foco em performance, escalabilidade e design intuitivo.</p>
+    </div>
+
+    <div class="bg-card/40 border border-gray-800/80 rounded-3xl p-6 md:p-10 project-card backdrop-blur-sm">
+        <div class="grid lg:grid-cols-2 gap-10 items-center">
+            
+            <div class="space-y-4">
+                <div class="relative group overflow-hidden rounded-2xl border border-gray-700/50">
+                    <div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none flex items-center justify-center">
+                        <i data-lucide="zoom-in" class="text-white w-10 h-10 drop-shadow-lg"></i>
+                    </div>
+                    <img onclick="openImage(this.src)" src="img/rest1.png" class="main-img w-full cursor-pointer group-hover:scale-105 transition-transform duration-500">
+                </div>
+
+                <div class="grid grid-cols-3 gap-3">
+                    <img onclick="openImage(this.src)" src="img/rest2.png" class="thumb w-full rounded-xl cursor-pointer border border-gray-800">
+                    <img onclick="openImage(this.src)" src="img/rest3.png" class="thumb w-full rounded-xl cursor-pointer border border-gray-800">
+                    <img onclick="openImage(this.src)" src="img/rest4.png" class="thumb w-full rounded-xl cursor-pointer border border-gray-800">
+                </div>
+            </div>
+
+            <div>
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 rounded-lg bg-orange-500/10 flex items-center justify-center text-orange-500">
+                        <i data-lucide="utensils" class="w-5 h-5"></i>
+                    </div>
+                    <h2 class="text-3xl font-bold text-white tracking-tight">Sistema de Restaurante</h2>
+                </div>
+
+                <p class="text-gray-400 text-lg leading-relaxed mb-6">
+                    Plataforma inteligente para gestão de restaurantes. Oferece controle completo de pedidos em tempo real, gestão de clientes, fechamento de caixa e geração de relatórios detalhados para tomada de decisão.
+                </p>
+
+                <div class="flex gap-2 flex-wrap mb-8">
+                    <span class="bg-[#777BB4]/10 text-[#777BB4] border border-[#777BB4]/20 px-4 py-1.5 rounded-full text-sm font-medium flex items-center gap-1.5"><i data-lucide="code-2" class="w-3.5 h-3.5"></i> PHP</span>
+                    <span class="bg-[#4479A1]/10 text-[#4479A1] border border-[#4479A1]/20 px-4 py-1.5 rounded-full text-sm font-medium flex items-center gap-1.5"><i data-lucide="database" class="w-3.5 h-3.5"></i> MySQL</span>
+                    <span class="bg-[#F7DF1E]/10 text-[#F7DF1E] border border-[#F7DF1E]/20 px-4 py-1.5 rounded-full text-sm font-medium flex items-center gap-1.5"><i data-lucide="file-json" class="w-3.5 h-3.5"></i> JavaScript</span>
+                </div>
+
+                <div class="flex gap-4 flex-wrap">
+                    <a href="https://ndolene.xo.je" target="_blank" class="px-6 py-3 bg-primary text-dark rounded-xl font-bold hover:bg-primaryDark transition-all glow flex items-center gap-2">
+                        <i data-lucide="external-link" class="w-5 h-5"></i> Acessar Sistema
+                    </a>
+                    <a href="#" class="px-6 py-3 border border-gray-600 text-white rounded-xl hover:border-white hover:bg-white/5 transition-all flex items-center gap-2 font-medium">
+                        <i data-lucide="github" class="w-5 h-5"></i> Ver Código
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-card/40 border border-gray-800/80 rounded-3xl p-6 md:p-10 project-card backdrop-blur-sm">
+        <div class="grid lg:grid-cols-2 gap-10 items-center">
+            
+            <div class="order-2 lg:order-1">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 rounded-lg bg-blue-500/10 flex items-center justify-center text-blue-500">
+                        <i data-lucide="droplets" class="w-5 h-5"></i>
+                    </div>
+                    <h2 class="text-3xl font-bold text-white tracking-tight">Gestão de Água</h2>
+                </div>
+
+                <p class="text-gray-400 text-lg leading-relaxed mb-6">
+                    Sistema robusto para companhias ou associações de água. Permite o registo rigoroso de clientes, inserção de leituras de contadores e automatiza a emissão de faturas mensais, reduzindo erros humanos.
+                </p>
+
+                <div class="flex gap-2 flex-wrap mb-8">
+                    <span class="bg-[#777BB4]/10 text-[#777BB4] border border-[#777BB4]/20 px-4 py-1.5 rounded-full text-sm font-medium flex items-center gap-1.5"><i data-lucide="code-2" class="w-3.5 h-3.5"></i> PHP</span>
+                    <span class="bg-[#4479A1]/10 text-[#4479A1] border border-[#4479A1]/20 px-4 py-1.5 rounded-full text-sm font-medium flex items-center gap-1.5"><i data-lucide="database" class="w-3.5 h-3.5"></i> MySQL</span>
+                </div>
+
+                <div class="flex gap-4 flex-wrap">
+                    <a href="https://agua.wuaze.com" target="_blank" class="px-6 py-3 bg-primary text-dark rounded-xl font-bold hover:bg-primaryDark transition-all glow flex items-center gap-2">
+                        <i data-lucide="external-link" class="w-5 h-5"></i> Acessar Sistema
+                    </a>
+                    <a href="#" class="px-6 py-3 border border-gray-600 text-white rounded-xl hover:border-white hover:bg-white/5 transition-all flex items-center gap-2 font-medium">
+                        <i data-lucide="github" class="w-5 h-5"></i> Ver Código
+                    </a>
+                </div>
+            </div>
+
+            <div class="space-y-4 order-1 lg:order-2">
+                <div class="relative group overflow-hidden rounded-2xl border border-gray-700/50">
+                    <div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none flex items-center justify-center">
+                        <i data-lucide="zoom-in" class="text-white w-10 h-10 drop-shadow-lg"></i>
+                    </div>
+                    <img onclick="openImage(this.src)" src="img/pri.png" class="main-img w-full cursor-pointer group-hover:scale-105 transition-transform duration-500">
+                </div>
+
+                <div class="grid grid-cols-3 gap-3">
+                    <img onclick="openImage(this.src)" src="img/dash.png" class="thumb w-full rounded-xl cursor-pointer border border-gray-800">
+                    <img onclick="openImage(this.src)" src="img/vz.png" class="thumb w-full rounded-xl cursor-pointer border border-gray-800">
+                    <img onclick="openImage(this.src)" src="img/sup.png" class="thumb w-full rounded-xl cursor-pointer border border-gray-800">
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="bg-card/40 border border-gray-800/80 rounded-3xl p-6 md:p-10 project-card backdrop-blur-sm mb-12">
+        <div class="grid lg:grid-cols-2 gap-10 items-center">
+            
+            <div class="space-y-4">
+                <div class="relative group overflow-hidden rounded-2xl border border-gray-700/50">
+                    <div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none flex items-center justify-center">
+                        <i data-lucide="zoom-in" class="text-white w-10 h-10 drop-shadow-lg"></i>
+                    </div>
+                    <img onclick="openImage(this.src)" src="img/f.png" class="main-img w-full cursor-pointer group-hover:scale-105 transition-transform duration-500">
+                </div>
+
+                <div class="grid grid-cols-3 gap-3">
+                    <img onclick="openImage(this.src)" src="img/L.png" class="thumb w-full rounded-xl cursor-pointer border border-gray-800">
+                    <img onclick="openImage(this.src)" src="img/r.png" class="thumb w-full rounded-xl cursor-pointer border border-gray-800">
+                    <img onclick="openImage(this.src)" src="img/cc.png" class="thumb w-full rounded-xl cursor-pointer border border-gray-800">
+                </div>
+            </div>
+
+            <div>
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 rounded-lg bg-pink-500/10 flex items-center justify-center text-pink-500">
+                        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                    </div>
+                    <h2 class="text-3xl font-bold text-white tracking-tight">Loja de Roupas (WIMAKE)</h2>
+                </div>
+
+                <p class="text-gray-400 text-lg leading-relaxed mb-6">
+                    Solução de E-commerce completa. Integra uma montra virtual atraente com um painel de administração poderoso para gestão de stock, categorização de produtos, tracking de vendas e fidelização de clientes.
+                </p>
+
+                <div class="flex gap-2 flex-wrap mb-8">
+                    <span class="bg-[#777BB4]/10 text-[#777BB4] border border-[#777BB4]/20 px-4 py-1.5 rounded-full text-sm font-medium flex items-center gap-1.5"><i data-lucide="code-2" class="w-3.5 h-3.5"></i> PHP</span>
+                    <span class="bg-[#4479A1]/10 text-[#4479A1] border border-[#4479A1]/20 px-4 py-1.5 rounded-full text-sm font-medium flex items-center gap-1.5"><i data-lucide="database" class="w-3.5 h-3.5"></i> MySQL</span>
+                    <span class="bg-[#F7DF1E]/10 text-[#F7DF1E] border border-[#F7DF1E]/20 px-4 py-1.5 rounded-full text-sm font-medium flex items-center gap-1.5"><i data-lucide="file-json" class="w-3.5 h-3.5"></i> JavaScript</span>
+                </div>
+
+                <div class="flex gap-4 flex-wrap">
+                    <a href="https://wimake.fwh.is" target="_blank" class="px-6 py-3 bg-primary text-dark rounded-xl font-bold hover:bg-primaryDark transition-all glow flex items-center gap-2">
+                        <i data-lucide="external-link" class="w-5 h-5"></i> Acessar Sistema
+                    </a>
+                    <a href="#" class="px-6 py-3 border border-gray-600 text-white rounded-xl hover:border-white hover:bg-white/5 transition-all flex items-center gap-2 font-medium">
+                        <i data-lucide="github" class="w-5 h-5"></i> Ver Código
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<footer class="text-center py-8 border-t border-gray-800/60 mt-10">
+    <p class="text-gray-500 text-sm">© 2026 Agostinho Afonso Langa. Criado com <i data-lucide="heart" class="w-4 h-4 inline text-primary fill-primary/20"></i> e código.</p>
+</footer>
+
+<div id="lightbox" class="hidden fixed inset-0 bg-[#05080f]/95 flex flex-col items-center justify-center z-50 opacity-0" style="transition: opacity 0.3s ease;">
+    
+    <button onclick="closeImage()" class="absolute top-6 right-6 text-gray-400 hover:text-primary transition-colors bg-white/5 p-3 rounded-full hover:bg-white/10">
+        <i data-lucide="x" class="w-8 h-8"></i>
+    </button>
+
+    <div class="absolute inset-0 z-0" onclick="closeImage()"></div>
+
+    <img id="lightbox-img" class="relative z-10 max-w-[90%] max-h-[85vh] rounded-xl shadow-[0_0_50px_rgba(0,0,0,0.8)] border border-gray-800 object-contain">
+</div>
+
+<script>
+    lucide.createIcons();
+</script>
+
+</body>
+</html>

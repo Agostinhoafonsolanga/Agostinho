@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Agostinho Afonso Langa | Fullstack Developer</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<script>
+tailwind.config = {
+    theme: {
+        extend: {
+            colors: {
+                primary: '#00f5a0',
+                primaryDark: '#00c27f',
+                dark: '#070b14',
+                card: '#111827'
+            },
+            fontFamily: {
+                sans: ['system-ui', '-apple-system', 'sans-serif'],
+            }
+        }
+    }
+}
+</script>
+
+<style>
+    html { scroll-behavior: smooth; }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #070b14; }
+    ::-webkit-scrollbar-thumb { background: #1f2937; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #00f5a0; }
+
+    /* Animations & Effects */
+    .card {
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .card:hover {
+        transform: translateY(-8px);
+        border-color: #00f5a0;
+        box-shadow: 0 10px 30px -10px rgba(0, 245, 160, 0.15);
+    }
+
+    .glow {
+        transition: all 0.3s ease;
+    }
+
+    .glow:hover {
+        box-shadow: 0 0 20px rgba(0, 245, 160, 0.5);
+        transform: translateY(-2px);
+    }
+
+    /* Custom Details/Summary for FAQ */
+    details > summary {
+        list-style: none;
+    }
+    details > summary::-webkit-details-marker {
+        display: none;
+    }
+    details[open] summary ~ * {
+        animation: slideDown 0.3s ease-in-out;
+    }
+    @keyframes slideDown {
+        0% { opacity: 0; transform: translateY(-10px); }
+        100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Toast Notification */
+    .toast {
+        position: fixed;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%) translateY(100px);
+        padding: 16px 24px;
+        border-radius: 12px;
+        background: rgba(17, 24, 39, 0.95);
+        backdrop-filter: blur(10px);
+        border: 1px solid #00f5a0;
+        color: #fff;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        opacity: 0;
+        transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        z-index: 9999;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    }
+    
+    .toast.show {
+        transform: translateX(-50%) translateY(0);
+        opacity: 1;
+    }
+</style>
+</head>
+
+<body class="bg-dark text-gray-300 font-sans antialiased selection:bg-primary selection:text-dark">
+
+<header class="fixed w-full top-0 bg-dark/80 backdrop-blur-md border-b border-gray-800/60 shadow-lg z-50 transition-all duration-300">
+    <div class="max-w-7xl mx-auto flex justify-between items-center px-6 py-4">
+        
+        <a href="#home" class="flex items-center gap-2 group">
+            <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-dark font-bold group-hover:shadow-[0_0_15px_rgba(0,245,160,0.5)] transition-all">
+                AL
+            </div>
+            <h1 class="text-white font-bold text-xl tracking-tight group-hover:text-primary transition-colors">
+                Agostinho<span class="text-primary">.dev</span>
+            </h1>
+        </a>
+
+        <nav class="hidden md:flex gap-8 text-sm font-medium">
+            <a href="#home" class="hover:text-primary transition-colors">Home</a>
+            <a href="#sobre" class="hover:text-primary transition-colors">Sobre</a>
+            <a href="#projetos" class="hover:text-primary transition-colors">Projetos</a>
+            <a href="#faq" class="hover:text-primary transition-colors">FAQ</a>
+            <a href="#contato" class="hover:text-primary transition-colors">Contato</a>
+        </nav>
+        
+        <button class="md:hidden text-gray-300 hover:text-white">
+            <i data-lucide="menu"></i>
+        </button>
+
+    </div>
+</header>
+
+<section id="home" class="relative min-h-screen flex flex-col justify-center items-center text-center px-6 pt-20 overflow-hidden">
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-primary/20 rounded-full blur-[120px] -z-10 pointer-events-none"></div>
+
+    <div class="w-40 h-40 md:w-48 md:h-48 rounded-full overflow-hidden border-4 border-gray-800 p-1 mb-8 shadow-2xl relative group">
+        <div class="absolute inset-0 border-4 border-primary rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500 scale-105 group-hover:scale-100"></div>
+        <img src="img/logo.jpg" class="w-full h-full object-cover rounded-full" alt="Agostinho Afonso Langa">
+    </div>
+
+    <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-200 to-gray-500 mb-4">
+        Agostinho Afonso Langa
+    </h1>
+
+    <p class="text-primary text-xl md:text-2xl font-semibold tracking-wide mb-6">
+        Fullstack & Backend Developer
+    </p>
+
+    <p class="text-gray-400 max-w-2xl text-lg mb-10 leading-relaxed">
+        Especializado em criar sistemas empresariais escaláveis, dashboards intuitivos, APIs robustas e automação profissional para elevar o seu negócio.
+    </p>
+
+    <div class="flex flex-col sm:flex-row gap-5">
+        <a href="projetos.html" class="px-8 py-3.5 border border-gray-600 text-white rounded-xl hover:border-primary hover:text-primary hover:bg-primary/5 transition-all duration-300 font-medium flex items-center justify-center gap-2">
+            <i data-lucide="folder-git-2" class="w-5 h-5"></i>
+            Ver Projetos
+        </a>
+
+        <a href="#contato" class="px-8 py-3.5 bg-primary text-dark rounded-xl glow font-bold flex items-center justify-center gap-2 hover:bg-primaryDark">
+            <i data-lucide="send" class="w-5 h-5"></i>
+            Vamos Conversar
+        </a>
+    </div>
+</section>
+
+<section id="sobre" class="py-24 px-6 max-w-6xl mx-auto">
+    <div class="inline-block mb-12 w-full text-center">
+        <h2 class="text-3xl md:text-4xl font-bold text-white mb-2">Sobre Mim</h2>
+        <div class="h-1 w-20 bg-primary mx-auto rounded-full"></div>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div class="relative group mx-auto lg:mx-0">
+            <div class="absolute -inset-2 bg-gradient-to-r from-primary to-blue-600 rounded-2xl blur opacity-25 group-hover:opacity-40 transition duration-1000 group-hover:duration-200"></div>
+            <img src="img/logo.jpg" class="relative w-72 md:w-80 rounded-2xl border border-gray-800 shadow-2xl object-cover aspect-square">
+        </div>
+
+        <div class="space-y-6 text-lg">
+            <p class="text-gray-300 leading-relaxed">
+                Olá! Sou o <b class="text-white font-bold">Agostinho Afonso Langa</b>, um desenvolvedor Fullstack & Backend apaixonado por transformar ideias complexas em soluções digitais simples e eficientes.
+            </p>
+            <p class="text-gray-300 leading-relaxed">
+                Tenho vasta experiência na arquitetura e desenvolvimento de <span class="text-primary font-medium">sistemas de faturação, gestão empresarial e dashboards modernos</span>. O meu objetivo é otimizar processos comerciais através da tecnologia.
+            </p>
+            <p class="text-gray-300 leading-relaxed">
+                Foco-me em três pilares fundamentais: <strong>Performance, Automação e Escalabilidade</strong>, entregando produtos reais que resolvem os problemas diários das empresas.
+            </p>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-6 text-center mt-20">
+        <div class="bg-card/50 border border-gray-800 p-8 rounded-2xl hover:-translate-y-2 transition-transform duration-300 backdrop-blur-sm">
+            <div class="flex justify-center mb-3 text-primary"><i data-lucide="briefcase" class="w-8 h-8"></i></div>
+            <p class="text-white text-4xl font-extrabold mb-1">20+</p>
+            <p class="text-sm text-gray-400 font-medium uppercase tracking-wider">Projetos Entregues</p>
+        </div>
+
+        <div class="bg-card/50 border border-gray-800 p-8 rounded-2xl hover:-translate-y-2 transition-transform duration-300 backdrop-blur-sm">
+            <div class="flex justify-center mb-3 text-primary"><i data-lucide="check-circle" class="w-8 h-8"></i></div>
+            <p class="text-white text-4xl font-extrabold mb-1">100+</p>
+            <p class="text-sm text-gray-400 font-medium uppercase tracking-wider">Problemas Resolvidos</p>
+        </div>
+
+        <div class="bg-card/50 border border-gray-800 p-8 rounded-2xl hover:-translate-y-2 transition-transform duration-300 backdrop-blur-sm col-span-2 md:col-span-1">
+            <div class="flex justify-center mb-3 text-primary"><i data-lucide="headphones" class="w-8 h-8"></i></div>
+            <p class="text-white text-4xl font-extrabold mb-1">24/7</p>
+            <p class="text-sm text-gray-400 font-medium uppercase tracking-wider">Suporte Técnico</p>
+        </div>
+    </div>
+</section>
+
+<section id="projetos" class="py-24 bg-[#0a0f1a] px-6 border-y border-gray-800/50">
+    <div class="inline-block mb-16 w-full text-center">
+        <h2 class="text-3xl md:text-4xl font-bold text-white mb-2">Projetos em Destaque</h2>
+        <div class="h-1 w-20 bg-primary mx-auto rounded-full"></div>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+        
+        <div class="bg-card border border-gray-800 p-8 rounded-2xl card relative overflow-hidden group">
+            <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-30 transition-opacity"><i data-lucide="utensils" class="w-24 h-24 text-primary"></i></div>
+            <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-6 text-primary group-hover:scale-110 transition-transform">
+                <i data-lucide="utensils" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-white mb-3">Sistema de Restaurante</h3>
+            <p class="text-gray-400 leading-relaxed mb-6">
+                Plataforma completa para gestão de pedidos em tempo real, mapeamento de mesas, controle de stock e faturação inteligente.
+            </p>
+            <a href="#" class="text-primary font-medium flex items-center gap-2 hover:gap-3 transition-all">Ver Detalhes <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+        </div>
+
+        <div class="bg-card border border-gray-800 p-8 rounded-2xl card relative overflow-hidden group">
+            <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-30 transition-opacity"><i data-lucide="droplets" class="w-24 h-24 text-primary"></i></div>
+            <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-6 text-primary group-hover:scale-110 transition-transform">
+                <i data-lucide="droplets" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-white mb-3">Sistema de Água</h3>
+            <p class="text-gray-400 leading-relaxed mb-6">
+                Software especializado na gestão de contadores de água, registo de leituras mensais e emissão de faturas automáticas.
+            </p>
+            <a href="#" class="text-primary font-medium flex items-center gap-2 hover:gap-3 transition-all">Ver Detalhes <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+        </div>
+
+        <div class="bg-card border border-gray-800 p-8 rounded-2xl card relative overflow-hidden group">
+            <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-30 transition-opacity"><i data-lucide="store" class="w-24 h-24 text-primary"></i></div>
+            <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-6 text-primary group-hover:scale-110 transition-transform">
+                <i data-lucide="store" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-white mb-3">Sistema de Loja</h3>
+            <p class="text-gray-400 leading-relaxed mb-6">
+                PDV (Ponto de Venda) robusto com controle de inventário multiloja, relatórios de vendas detalhados e gestão de clientes.
+            </p>
+            <a href="#" class="text-primary font-medium flex items-center gap-2 hover:gap-3 transition-all">Ver Detalhes <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+        </div>
+
+    </div>
+</section>
+
+<section id="faq" class="py-24 max-w-3xl mx-auto px-6">
+    <div class="inline-block mb-12 w-full text-center">
+        <h2 class="text-3xl md:text-4xl font-bold text-white mb-2">Perguntas Frequentes</h2>
+        <div class="h-1 w-20 bg-primary mx-auto rounded-full"></div>
+    </div>
+
+    <div class="space-y-4">
+        <details class="group bg-card border border-gray-800 p-6 rounded-xl hover:border-gray-600 transition-colors cursor-pointer">
+            <summary class="font-bold text-white text-lg flex justify-between items-center outline-none">
+                Que tipo de sistemas desenvolves?
+                <i data-lucide="chevron-down" class="text-primary group-open:rotate-180 transition-transform"></i>
+            </summary>
+            <p class="text-gray-400 mt-4 leading-relaxed border-t border-gray-800 pt-4">
+                Desenvolvo sistemas web completos (Fullstack), desde a arquitetura de banco de dados e APIs robustas no Backend, até dashboards empresariais intuitivos no Frontend.
+            </p>
+        </details>
+
+        <details class="group bg-card border border-gray-800 p-6 rounded-xl hover:border-gray-600 transition-colors cursor-pointer">
+            <summary class="font-bold text-white text-lg flex justify-between items-center outline-none">
+                Trabalhas diretamente com empresas?
+                <i data-lucide="chevron-down" class="text-primary group-open:rotate-180 transition-transform"></i>
+            </summary>
+            <p class="text-gray-400 mt-4 leading-relaxed border-t border-gray-800 pt-4">
+                Sim, trabalho focando-me em B2B (Business to Business). Desenvolvo soluções altamente personalizadas para atender às necessidades específicas do fluxo de trabalho do seu negócio.
+            </p>
+        </details>
+
+        <details class="group bg-card border border-gray-800 p-6 rounded-xl hover:border-gray-600 transition-colors cursor-pointer">
+            <summary class="font-bold text-white text-lg flex justify-between items-center outline-none">
+                Os sistemas funcionam no telemóvel?
+                <i data-lucide="chevron-down" class="text-primary group-open:rotate-180 transition-transform"></i>
+            </summary>
+            <p class="text-gray-400 mt-4 leading-relaxed border-t border-gray-800 pt-4">
+                Absolutamente. Todos os sistemas e interfaces que construo são 100% responsivos, garantindo uma experiência perfeita em smartphones, tablets e computadores de secretária.
+            </p>
+        </details>
+    </div>
+</section>
+
+<section id="contato" class="py-24 px-6 relative">
+    <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-dark to-[#05080f] -z-10"></div>
+    
+    <div class="max-w-4xl mx-auto bg-card border border-gray-800 rounded-3xl p-8 md:p-12 shadow-2xl relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 w-64 h-64 bg-blue-600/5 rounded-full blur-3xl"></div>
+
+        <div class="text-center mb-10 relative z-10">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Vamos Trabalhar Juntos</h2>
+            <p class="text-gray-400">Tem uma ideia ou precisa de um sistema para a sua empresa? Envie uma mensagem!</p>
+        </div>
+
+        <form id="form" class="space-y-5 relative z-10">
+            <div class="grid md:grid-cols-2 gap-5">
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-500">
+                        <i data-lucide="user" class="w-5 h-5"></i>
+                    </div>
+                    <input name="nome" type="text" placeholder="O seu nome" required
+                        class="w-full pl-12 pr-4 py-4 rounded-xl bg-gray-900/50 border border-gray-700 text-white focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all placeholder-gray-500">
+                </div>
+
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-500">
+                        <i data-lucide="mail" class="w-5 h-5"></i>
+                    </div>
+                    <input name="email" type="email" placeholder="O seu email" required
+                        class="w-full pl-12 pr-4 py-4 rounded-xl bg-gray-900/50 border border-gray-700 text-white focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all placeholder-gray-500">
+                </div>
+            </div>
+
+            <div class="relative">
+                <div class="absolute top-4 left-4 pointer-events-none text-gray-500">
+                    <i data-lucide="message-square" class="w-5 h-5"></i>
+                </div>
+                <textarea name="mensagem" placeholder="Como posso ajudar?" required
+                    class="w-full pl-12 pr-4 py-4 rounded-xl bg-gray-900/50 border border-gray-700 text-white focus:border-primary focus:ring-1 focus:ring-primary outline-none h-40 resize-none transition-all placeholder-gray-500"></textarea>
+            </div>
+
+            <button type="submit" class="w-full md:w-auto md:px-12 bg-primary text-dark py-4 rounded-xl font-bold text-lg glow flex items-center justify-center gap-2 hover:bg-primaryDark mx-auto transition-colors">
+                <span>Enviar Mensagem</span>
+                <i data-lucide="send" class="w-5 h-5"></i>
+            </button>
+        </form>
+    </div>
+</section>
+
+<div class="hidden lg:flex fixed left-6 bottom-1/2 translate-y-1/2 flex-col gap-4 z-40">
+    <a href="https://wa.me/258863240539" target="_blank" title="WhatsApp"
+        class="bg-[#25D366]/10 text-[#25D366] border border-[#25D366]/30 p-3.5 rounded-full hover:bg-[#25D366] hover:text-white transition-all duration-300 hover:scale-110">
+        <i data-lucide="message-circle" class="w-5 h-5"></i>
+    </a>
+
+    <a href="mailto:agostinhoafonsolanga114@gmail.com" title="Email"
+        class="bg-gray-700/30 text-gray-300 border border-gray-600 p-3.5 rounded-full hover:bg-white hover:text-dark transition-all duration-300 hover:scale-110">
+        <i data-lucide="mail" class="w-5 h-5"></i>
+    </a>
+
+    <a href="https://facebook.com/Agostinho Afonso Langa" target="_blank" title="Facebook"
+        class="bg-[#1877F2]/10 text-[#1877F2] border border-[#1877F2]/30 p-3.5 rounded-full hover:bg-[#1877F2] hover:text-white transition-all duration-300 hover:scale-110">
+        <i data-lucide="facebook" class="w-5 h-5"></i>
+    </a>
+</div>
+
+<a href="https://wa.me/258863240539" target="_blank"
+    class="fixed bottom-8 right-8 bg-[#25D366] text-white p-4 rounded-full shadow-[0_4px_20px_rgba(37,211,102,0.4)] hover:scale-110 transition-transform z-50 flex items-center justify-center">
+    <i data-lucide="message-circle" class="w-7 h-7"></i>
+</a>
+
+<div id="toast" class="toast">
+    <i data-lucide="check-circle" id="toast-icon" class="text-primary w-5 h-5"></i>
+    <span id="toast-msg">Mensagem enviada!</span>
+</div>
+
+<footer class="text-center py-8 bg-[#05080f] text-gray-500 border-t border-gray-800 text-sm">
+    <p>© 2026 Agostinho Afonso Langa. Todos os direitos reservados.</p>
+    <p class="mt-1">Desenvolvido com foco em excelência e inovação.</p>
+</footer>
+
+<script>
+    // Inicializar ícones Lucide
+    lucide.createIcons();
+
+    const form = document.getElementById("form");
+    const toast = document.getElementById("toast");
+    const toastMsg = document.getElementById("toast-msg");
+    const toastIcon = document.getElementById("toast-icon");
+
+    const ok = new Audio("https://assets.mixkit.co/active_storage/sfx/2357/2357-preview.mp3");
+    const err = new Audio("https://assets.mixkit.co/active_storage/sfx/2057/2057-preview.mp3");
+
+    function showToast(message, isError = false) {
+        toastMsg.innerText = message;
+        if(isError) {
+            toast.style.borderColor = "#ef4444";
+            toastIcon.setAttribute("data-lucide", "alert-circle");
+            toastIcon.classList.replace("text-primary", "text-red-500");
+        } else {
+            toast.style.borderColor = "#00f5a0";
+            toastIcon.setAttribute("data-lucide", "check-circle");
+            toastIcon.classList.replace("text-red-500", "text-primary");
+        }
+        lucide.createIcons();
+        
+        // Remove 'display:none' do CSS original e usa classe
+        toast.style.display = "flex";
+        setTimeout(() => toast.classList.add("show"), 10);
+
+        setTimeout(() => {
+            toast.classList.remove("show");
+            setTimeout(() => toast.style.display = "none", 400); // Espera a animação terminar
+        }, 4000);
+    }
+
+    form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        
+        // Estilo de botão "A carregar"
+        const btn = form.querySelector('button[type="submit"]');
+        const originalBtnText = btn.innerHTML;
+        btn.innerHTML = '<i data-lucide="loader-2" class="w-5 h-5 animate-spin"></i> <span>A enviar...</span>';
+        lucide.createIcons();
+        btn.disabled = true;
+
+        try {
+            await fetch("send_email.php", {
+                method: "POST",
+                body: new FormData(form)
+            });
+
+            showToast("Mensagem enviada com sucesso!", false);
+            ok.play().catch(e => console.log("Áudio bloqueado pelo navegador"));
+            form.reset();
+
+        } catch (error) {
+            showToast("Erro ao enviar mensagem. Tente novamente.", true);
+            err.play().catch(e => console.log("Áudio bloqueado pelo navegador"));
+        } finally {
+            // Restaura o botão
+            btn.innerHTML = originalBtnText;
+            btn.disabled = false;
+        }
+    });
+</script>
+
+</body>
+</html>
